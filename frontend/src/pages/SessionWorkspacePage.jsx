@@ -1,6 +1,6 @@
 import React from 'react';
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-hot-toast';
 import { Upload, Archive, Mail, Link as LinkIcon, Download, Zap, Settings, RefreshCw, X, ChevronDown, Check, Trash2, Building, Users, BarChart3, Search, Loader2 } from 'lucide-react';
@@ -84,7 +84,8 @@ export default function SessionWorkspacePage() {
 
   const { data: session, isLoading } = useQuery({
     queryKey: ["session", id],
-    queryFn: () => sessionsAPI.get(id)
+    queryFn: () => sessionsAPI.get(id),
+    refetchInterval: 15000
   });
 
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -201,7 +202,8 @@ export default function SessionWorkspacePage() {
   const { data: allCandidatesData } = useQuery({
     queryKey: ["all_candidates", id],
     queryFn: () => candidatesAPI.list(id, "?limit=1000"),
-    enabled: !!id
+    enabled: !!id,
+    refetchInterval: 15000
   });
 
   useEffect(() => {
@@ -389,6 +391,12 @@ export default function SessionWorkspacePage() {
               <button onClick={handleMatchAll} className="bg-accent hover:bg-[#1D4ED8] text-white px-4 py-2 rounded-lg text-sm font-bold transition-colors flex items-center gap-1.5 shadow-sm">
                 <Zap size={16} fill="currentColor" /> Match All
               </button>
+              <Link
+                to={`/dashboard/sessions/${id}/results`}
+                className="border-[1.5px] border-green-600 text-green-600 hover:bg-green-50 px-4 py-2 rounded-lg text-sm font-bold transition-colors flex items-center gap-1.5 bg-white shadow-sm"
+              >
+                View Assessment Results
+              </Link>
               <button 
                 onClick={() => setIsEditModalOpen(true)}
                 className="border-[1.5px] border-accent text-accent hover:bg-blue-50 px-4 py-2 rounded-lg text-sm font-bold transition-colors flex items-center gap-1.5 bg-white shadow-sm"

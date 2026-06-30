@@ -24,7 +24,9 @@ _pwd_ctx = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 # ── API Key helpers ─────────────────────────────────────────────────────────
 
-def generate_api_key() -> tuple[str, str]:
+from typing import Tuple
+
+def generate_api_key() -> Tuple[str, str]:
     """
     Generate a new API key.
 

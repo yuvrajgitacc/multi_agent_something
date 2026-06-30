@@ -21,9 +21,39 @@ TIER_ORDER = {"free": 0, "starter": 1, "business": 2, "enterprise": 3}
 JWT_SECRET = os.getenv("JWT_SECRET", "supersecret")
 JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
 
-redis_client = redis.from_url(
-  os.getenv("REDIS_URL", "redis://localhost:6379")
-)
+class DummyRedis:
+    def __init__(self):
+        self._data = {}
+    def ping(self):
+        return True
+    def get(self, key):
+        val = self._data.get(key)
+        if isinstance(val, bytes):
+            return val
+        return str(val).encode('utf-8') if val is not None else None
+    def set(self, key, val, ex=None):
+        self._data[key] = val
+        return True
+    def incr(self, key):
+        val = int(self._data.get(key, 0)) + 1
+        self._data[key] = val
+        return val
+    def decr(self, key):
+        val = int(self._data.get(key, 0)) - 1
+        self._data[key] = val
+        return val
+    def expire(self, key, ttl):
+        return True
+
+try:
+    redis_client = redis.from_url(
+      os.getenv("REDIS_URL", "redis://localhost:6379")
+    )
+    redis_client.ping()
+except Exception:
+    print("Redis is not running. Falling back to dummy in-memory rate-limiter.")
+    redis_client = DummyRedis()
+
 
 def verify_api_key_helper(request):
     """

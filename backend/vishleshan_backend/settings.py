@@ -35,20 +35,30 @@ WSGI_APPLICATION = 'vishleshan_backend.wsgi.application'
 ASGI_APPLICATION = 'vishleshan_backend.asgi.application'
 
 # Database configuration
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql+asyncpg://postgres:password@localhost:5432/vishleshan")
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///db.sqlite3")
 # Convert asyncpg to standard postgresql engine for Django ORM
 SYNC_DATABASE_URL = DATABASE_URL.replace("postgresql+asyncpg://", "postgresql://")
 
-DATABASES = {
-    'default': dj_database_url.parse(
-        SYNC_DATABASE_URL,
-        conn_max_age=600,
-        conn_health_checks=True,
-    )
-}
+if SYNC_DATABASE_URL.startswith("sqlite") or "sqlite" in SYNC_DATABASE_URL:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
+else:
+    DATABASES = {
+        'default': dj_database_url.parse(
+            SYNC_DATABASE_URL,
+            conn_max_age=600,
+            conn_health_checks=True,
+        )
+    }
+    DATABASES['default']['ENGINE'] = 'django.db.backends.postgresql'
 
-# Use PostgreSQL engine
-DATABASES['default']['ENGINE'] = 'django.db.backends.postgresql'
+# Celery Eager Settings (Execute tasks synchronously for easy local development)
+CELERY_TASK_ALWAYS_EAGER = True
+CELERY_ALWAYS_EAGER = True
 
 # Internationalization
 LANGUAGE_CODE = 'en-us'

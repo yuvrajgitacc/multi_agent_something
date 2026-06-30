@@ -12,17 +12,17 @@ const CompanyLogo = ({ name, icon }) => (
 
 const companies = [
   { name: "Unity", icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5-10-5-10 5z"/></svg> },
-  { name: "Tera AI", icon: <circle cx="10" cy="10" r="8" fill="currentColor" stroke="none" /> },
-  { name: "Capsule", icon: <rect width="20" height="10" rx="5" fill="currentColor" /> },
-  { name: "Caine", icon: <path d="M2 12h20M12 2v20" stroke="currentColor" strokeWidth="2" /> },
-  { name: "Dandelion", icon: <path d="M12 2l2 7h7l-5.5 4 2 7-5.5-4-5.5 4 2-7-5.5-4h7l2-7z" fill="currentColor" /> }
+  { name: "Tera AI", icon: <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="currentColor" stroke="none" /></svg> },
+  { name: "Capsule", icon: <svg width="20" height="20" viewBox="0 0 20 20"><rect width="20" height="10" rx="5" fill="currentColor" /></svg> },
+  { name: "Caine", icon: <svg width="24" height="24" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20" stroke="currentColor" strokeWidth="2" /></svg> },
+  { name: "Dandelion", icon: <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l2 7h7l-5.5 4 2 7-5.5-4-5.5 4 2-7-5.5-4h7l2-7z" fill="currentColor" /></svg> }
 ];
 
 const institutes = [
-  { name: "BioSpark", icon: <circle cx="10" cy="10" r="10" stroke="currentColor" strokeWidth="2" fill="none"/> },
-  { name: "K & B", icon: <rect x="2" y="2" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none"/> },
-  { name: "LBH Han", icon: <rect x="5" y="5" width="14" height="14" fill="currentColor" /> },
-  { name: "BioSpark", icon: <circle cx="10" cy="10" r="10" stroke="currentColor" strokeWidth="2" fill="none"/> }
+  { name: "BioSpark", icon: <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" stroke="currentColor" strokeWidth="2" fill="none"/></svg> },
+  { name: "K & B", icon: <svg width="24" height="24" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none"/></svg> },
+  { name: "LBH Han", icon: <svg width="24" height="24" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" fill="currentColor" /></svg> },
+  { name: "BioSpark", icon: <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" stroke="currentColor" strokeWidth="2" fill="none"/></svg> }
 ];
 
 const MarqueeRow = ({ items, direction = "left", speed = 60 }) => {

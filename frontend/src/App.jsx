@@ -23,6 +23,13 @@ import GoogleCallbackPage from './pages/GoogleCallbackPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import FraudDetectionPage from './pages/FraudDetectionPage';
 
+// Assessment pages
+import TestEntry from './pages/test/TestEntry';
+import MCQRound from './pages/test/MCQRound';
+import CodingRound from './pages/test/CodingRound';
+import InterviewRound from './pages/test/InterviewRound';
+import ApplicantResultsPage from './pages/ApplicantResultsPage';
+
 // Public pages
 import AboutPage from './pages/public/AboutPage';
 import ContactPage from './pages/public/ContactPage';
@@ -254,11 +261,18 @@ export default function App() {
             <Route path="sessions" element={<SessionsPage />} />
             <Route path="sessions/new" element={<NewSessionPage />} />
             <Route path="sessions/:id" element={<SessionWorkspacePage />} />
+            <Route path="sessions/:id/results" element={<ApplicantResultsPage />} />
             <Route path="smart-analyzer" element={<SmartAnalyzerPage />} />
             <Route path="ai-recruiter" element={<AiRecruiterPage />} />
             <Route path="protection" element={<FraudDetectionPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>
+
+          {/* Candidate Test Entry/Take Routes */}
+          <Route path="/test/entry" element={<TestEntry />} />
+          <Route path="/test/mcq" element={<MCQRound />} />
+          <Route path="/test/coding" element={<CodingRound />} />
+          <Route path="/test/interview" element={<InterviewRound />} />
 
           {/* Fallback */}
           <Route path="*" element={<NotFoundPage />} />
