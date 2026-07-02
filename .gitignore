@@ -66,6 +66,7 @@ frontend/node_modules/
 
 # Inspiration / Design References
 inspiration_ui/
+aptitude-hub/
 
 # Test output files
 backend/test_resume_2col.pdf
